@@ -85,4 +85,49 @@ loadData();
  trySource(0);
 })();
 </script>
-</body></html>
+</body></html<script>
+function initApp(){
+
+const SUPABASE_URL='https://sfklspsoosnvunqkkian.supabase.co';
+const SUPABASE_KEY='sb_publishable_UqE1nEG5F4wWxq9Sm6LzwA_xyjuHHgd';
+const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const defaults=[
+{key:'facebook',name:'Facebook',icon:'f',cls:'fb',desc:'Follow me on Facebook',url:'https://www.facebook.com/profile.php?id=61578435122697'},
+{key:'instagram',name:'Instagram',icon:'◎',cls:'ig',desc:'Explore my Instagram',url:'https://www.instagram.com/joynto__babu__sumon/'},
+{key:'tiktok',name:'TikTok',icon:'♪',cls:'tt',desc:'Watch my TikTok videos',url:'https://www.tiktok.com/@joynto_babu_sumon'},
+{key:'whatsapp',name:'WhatsApp',icon:'◉',cls:'wa',desc:'Message me directly',url:'https://wa.me/8801314961593'},
+{key:'telegram',name:'Telegram',icon:'➤',cls:'tg',desc:'Connect on Telegram',url:'https://t.me/Joynto_Babu_Sumon'},
+{key:'youtube',name:'YouTube',icon:'▶',cls:'yt',desc:'Visit my YouTube channel',url:'https://youtube.com/@joynto_babu_sumon'}];
+const initial={name:'My Social World',bio:'Welcome To My Official Social World',photo:'',verified:true,links:{}};
+let siteData={...initial,links:{}};
+const $=id=>document.getElementById(id);
+function render(d=siteData){
+$('name').textContent=d.name||initial.name;$('footerName').textContent=d.name||initial.name;$('bio').textContent=d.bio||'';$('verified').classList.toggle('hidden',!d.verified);
+const avatar=$('avatar');avatar.innerHTML='';if(d.photo){const img=document.createElement('img');img.src=d.photo;img.alt='Profile';img.onerror=()=>avatar.textContent='🌐';avatar.appendChild(img)}else avatar.textContent='🌐';
+const socials=$('socials');socials.innerHTML='';defaults.forEach(s=>{const url=(d.links?.[s.key]||s.url).trim();if(!url)return;const a=document.createElement('a');a.className='social';a.href=url;a.target='_blank';a.rel='noopener noreferrer';const icon=document.createElement('div');icon.className='icon '+s.cls;icon.textContent=s.icon;const info=document.createElement('div');info.className='info';const strong=document.createElement('strong');strong.textContent=s.name;const small=document.createElement('small');small.textContent=s.desc;info.append(strong,small);const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='↗';a.append(icon,info,arrow);socials.appendChild(a)})}
+async function loadData(){render();try{const {data,error}=await supabase.from('site_content').select('content').eq('id','main').single();if(error){console.error('Supabase load error:',error);return}siteData={...initial,...data.content,links:data.content?.links||{}};render()}catch(error){console.error('Could not load Supabase data:',error)}}
+function makeInputs(){const d=siteData;$('editName').value=d.name||'';$('editBio').value=d.bio||'';$('editPhoto').value=d.photo||'';$('editVerified').value=d.verified?'yes':'no';const holder=$('linkInputs');holder.innerHTML='';defaults.forEach(s=>{const label=document.createElement('label');label.textContent=s.name+' URL';const input=document.createElement('input');input.type='url';input.id='url_'+s.key;input.placeholder=s.url;input.value=d.links?.[s.key]||'';holder.append(label,input)})}
+async function openAdmin(){try{const {data:{session}}=await supabase.auth.getSession();if(session){makeInputs();$('dashboard').showModal();return}}catch(error){console.error('Session check failed:',error)}$('login').showModal()}
+$('adminBtn').onclick=openAdmin;$('closeLogin').onclick=()=>$('login').close();$('closeDashboard').onclick=()=>$('dashboard').close();
+window.adminLogin=async function(e){if(e)e.preventDefault();const btn=$('loginForm').querySelector('button[type="submit"]');const status=$('loginStatus');btn.disabled=true;btn.textContent='অপেক্ষা করো...';status.textContent='লগইন যাচাই হচ্ছে...';try{if(!window.supabase?.createClient)throw new Error('Supabase লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করো।');const {error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;$('loginPassword').value='';status.textContent='';$('login').close();makeInputs();$('dashboard').showModal()}catch(error){status.textContent='লগইন হয়নি: '+(error.message||'অজানা সমস্যা');console.error('Admin login error:',error)}finally{btn.disabled=false;btn.textContent='Login'}};
+$('saveBtn').onclick=async()=>{const {data:{session}}=await supabase.auth.getSession();if(!session){alert('আগে Admin Login করো।');$('dashboard').close();return}
+const d={name:$('editName').value.trim()||initial.name,bio:$('editBio').value.trim(),photo:$('editPhoto').value.trim(),verified:$('editVerified').value==='yes',links:{}};
+defaults.forEach(s=>{const value=$('url_'+s.key).value.trim();if(value)d.links[s.key]=value});
+const {error}=await supabase.from('site_content').update({content:d,updated_at:new Date().toISOString()}).eq('id','main');if(error){alert('Save হয়নি: '+error.message);return}siteData=d;render();$('dashboard').close();alert('সফল! পরিবর্তন সবার ডিভাইসে আপডেট হবে।')};
+$('logoutBtn').onclick=async()=>{await supabase.auth.signOut();$('dashboard').close();alert('Admin logout হয়েছে।')};
+supabase.channel('site-content-live').on('postgres_changes',{event:'UPDATE',schema:'public',table:'site_content',filter:'id=eq.main'},payload=>{siteData={...initial,...payload.new.content,links:payload.new.content?.links||{}};render()}).subscribe();
+loadData();
+
+}
+(function loadSupabase(){
+ const sources=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2'];
+ function trySource(index){
+  if(index>=sources.length){const status=document.getElementById('loginStatus');if(status)status.textContent='Supabase লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ বা ব্রাউজারের Content blocker পরীক্ষা করে আবার চেষ্টা করো।';return;}
+  const script=document.createElement('script');script.src=sources[index];
+  script.onload=()=>{if(window.supabase&&typeof window.supabase.createClient==='function'){try{initApp()}catch(error){console.error('Website startup error:',error);const status=document.getElementById('loginStatus');if(status)status.textContent='ওয়েবসাইট চালু করতে সমস্যা হয়েছে: '+error.message;}}else{script.remove();trySource(index+1)}};
+  script.onerror=()=>{script.remove();trySource(index+1)};
+  document.head.appendChild(script);
+ }
+ trySource(0);
+})();
+</script></body></html>
