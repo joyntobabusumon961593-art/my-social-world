@@ -49,6 +49,24 @@ body.light .social:hover{box-shadow:0 14px 30px #33415520,0 0 0 1px #8b5cf622}
 @keyframes cardEnter{from{opacity:0;transform:translateY(22px) rotateX(5deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
 @media(hover:none){.social:hover{transform:none}.social:hover .icon{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Admin dashboard refinement */
+#dashboard{max-width:540px;padding:22px}
+#dashboard>h2:first-child{font-size:21px;display:flex;align-items:center;gap:8px}
+.admin-section{margin:17px 0;padding:15px;border:1px solid #ffffff1c;border-radius:15px;background:#ffffff06}
+.admin-section h3{font-size:14px;margin-bottom:5px;color:#c4b5fd}
+.admin-section .hint{margin:4px 0 10px}
+#dashboard input,#dashboard select{font-size:14px}
+#dashboard input[type=file]{padding:9px}
+#dashboard input:focus,#dashboard select:focus{border-color:#9b83ff;box-shadow:0 0 0 3px #8b5cf622}
+#linkInputs{display:grid;grid-template-columns:1fr;gap:2px}
+#visitCount{font-variant-numeric:tabular-nums}
+#adminSaveStatus{min-height:18px;margin-top:10px;font-size:12px;color:#a7f3d0}
+#saveBtn:disabled{opacity:.65;cursor:wait}
+@media(max-width:420px){#dashboard{padding:16px;width:96%;max-height:92vh}.admin-section{padding:12px}.actions{gap:7px}.actions button{font-size:13px;padding:11px 7px}}
+body.light .admin-section{background:#f8fafc;border-color:#dce4f0}
+body.light .admin-section h3{color:#6842bd}
+
 </style>
 </head>
 <body>
@@ -66,13 +84,15 @@ body.light .social:hover{box-shadow:0 14px 30px #33415520,0 0 0 1px #8b5cf622}
 
 <dialog id="login"><h2>🔐 Admin Login</h2><form id="loginForm" onsubmit="event.preventDefault();if(window.adminLogin){window.adminLogin(event)}else{document.getElementById('loginStatus').textContent='ওয়েবসাইটের স্ক্রিপ্ট চালু হয়নি। পেজ Refresh করে আবার চেষ্টা করো।'}"><label>Admin Gmail</label><input id="loginEmail" type="email" autocomplete="username" value="" autocomplete="off" required><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><p class="hint">Please enter your Gmail and password</p><p id="loginStatus" class="hint" role="status" aria-live="polite"></p><div class="actions"><button type="button" class="btn secondary" id="closeLogin">Close</button><button class="btn" type="submit">Login</button></div></form></dialog>
 
-<dialog id="dashboard"><h2>⚙️ Admin Dashboard</h2><p class="hint">এখানে পরিবর্তন করলে সবার ডিভাইসে আপডেট হবে।</p><section style="margin:16px 0;padding:14px;border:1px solid #8b5cf655;border-radius:14px"><p style="font-size:13px;color:inherit">👁️ মোট ভিজিট</p><p id="visitCount" style="font-size:30px;font-weight:bold;margin:6px 0">লোড হচ্ছে...</p><p id="visitStatus" class="hint">এই সংখ্যা শুধু তুমি দেখতে পারবে।</p><button type="button" class="btn secondary" id="refreshVisits" style="margin-top:10px;width:100%">↻ সংখ্যা Refresh</button></section>
+<dialog id="dashboard"><h2>⚙️ Admin Dashboard</h2><p class="hint">এখানে পরিবর্তন করলে সবার ডিভাইসে আপডেট হবে।</p><section class="admin-section"><p style="font-size:13px;color:inherit">👁️ মোট ভিজিট</p><p id="visitCount" style="font-size:30px;font-weight:bold;margin:6px 0">লোড হচ্ছে...</p><p id="visitStatus" class="hint">এই সংখ্যা শুধু তুমি দেখতে পারবে।</p><button type="button" class="btn secondary" id="refreshVisits" style="margin-top:10px;width:100%">↻ সংখ্যা Refresh</button></section>
+<section class="admin-section"><h3>👤 PROFILE SETTINGS</h3><p class="hint">নাম, পরিচিতি, ছবি ও Verified Badge পরিবর্তন করো।</p>
 <label>Profile Name</label><input id="editName" placeholder="My Social World">
 <label>Bio</label><input id="editBio" placeholder="Your bio">
-<label>Profile Photo</label><input id="editPhoto" placeholder="ছবির URL (ঐচ্ছিক)"><label>অথবা মোবাইল থেকে ছবি আপলোড করো</label><input id="editPhotoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><p id="photoStatus" class="hint">সর্বোচ্চ 5 MB · JPG, PNG, WEBP বা GIF</p>
-<label>Verified Badge</label><select id="editVerified" style="width:100%;padding:12px;background:#080f1d;color:white;border:1px solid #ffffff25;border-radius:10px"><option value="yes">Show Badge</option><option value="no">Hide Badge</option></select>
-<h2 style="margin-top:24px">Social Media Links</h2><div id="linkInputs"></div>
-<div class="actions"><button class="btn secondary" id="closeDashboard">Close</button><button class="btn" id="saveBtn">Save Changes</button></div><div class="actions"><button class="btn secondary" id="logoutBtn">Logout</button></div></dialog>
+<label>Profile Photo URL</label><input id="editPhoto" placeholder="ছবির URL (ঐচ্ছিক)">
+<label>অথবা মোবাইল থেকে ছবি আপলোাড করো</label><input id="editPhotoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><p id="photoStatus" class="hint">সর্বোচ্চ 5 MB · JPG, PNG, WEBP বা GIF</p>
+<label>Verified Badge</label><select id="editVerified" style="width:100%;padding:12px;background:#080f1d;color:white;border:1px solid #ffffff25;border-radius:10px"><option value="yes">Show Badge</option><option value="no">Hide Badge</option></select></section>
+<section class="admin-section"><h3>🔗 SOCIAL MEDIA LINKS</h3><p class="hint">যে লিংক ফাঁকা রাখবে, সেই সোশ্যাল বাটনটি ওয়েবসাইটে দেখাবে না।</p><div id="linkInputs"></div></section>
+<div class="actions"><button class="btn secondary" id="closeDashboard">Close</button><button class="btn" id="saveBtn">💾 Save Changes</button></div><p id="adminSaveStatus" role="status" aria-live="polite"></p><div class="actions"><button class="btn secondary" id="logoutBtn">Logout</button></div></dialog>
 
 <script>
 function initApp(){
@@ -92,6 +112,8 @@ const defaults=[
 const initial={name:'My Social World',bio:'Welcome To My Official Social World',photo:'',verified:true,links:{}};
 let siteData={...initial,links:{}};
 const $=id=>document.getElementById(id);
+const ADMIN_EMAIL='joyntobabusumon961593@gmail.com';
+async function isAuthorizedAdmin(){const {data:{session}}=await supabase.auth.getSession();return !!(session&&session.user&&session.user.email===ADMIN_EMAIL)}
 function render(d=siteData){
 $('name').textContent=d.name||initial.name;$('footerName').textContent=d.name||initial.name;$('bio').textContent=d.bio||'';$('verified').classList.toggle('hidden',!d.verified);
 const avatar=$('avatar');avatar.innerHTML='';if(d.photo){const img=document.createElement('img');img.src=d.photo;img.alt='Profile';img.onerror=()=>avatar.textContent='🌐';avatar.appendChild(img)}else avatar.textContent='🌐';
@@ -100,7 +122,7 @@ async function loadVisitCount(){const countEl=$("visitCount"),statusEl=$("visitS
 async function trackVisit(){try{if(sessionStorage.getItem("msw_visit_recorded"))return;const {data:{session}}=await supabase.auth.getSession();if(session?.user?.email==="joyntobabusumon961593@gmail.com")return;const {error}=await supabase.from("site_visits").insert({});if(error)throw error;sessionStorage.setItem("msw_visit_recorded","1")}catch(error){console.warn("Visit tracking unavailable:",error)}}
 async function loadData(){render();trackVisit();try{const {data,error}=await supabase.from('site_content').select('content').eq('id','main').single();if(error){console.error('Supabase load error:',error);return}siteData={...initial,...data.content,links:data.content?.links||{}};render()}catch(error){console.error('Could not load Supabase data:',error)}}
 function makeInputs(){const d=siteData;$('editName').value=d.name||'';$('editBio').value=d.bio||'';$('editPhoto').value=d.photo||'';$('editVerified').value=d.verified?'yes':'no';const holder=$('linkInputs');holder.innerHTML='';defaults.forEach(s=>{const label=document.createElement('label');label.textContent=s.name+' URL';const input=document.createElement('input');input.type='url';input.id='url_'+s.key;input.placeholder=s.url;input.value=d.links?.[s.key]||'';holder.append(label,input)})}
-async function openAdmin(){try{const {data:{session}}=await supabase.auth.getSession();if(session){makeInputs();$('dashboard').showModal();loadVisitCount();return}}catch(error){console.error('Session check failed:',error)}$('login').showModal()}
+async function openAdmin(){try{const {data:{session}}=await supabase.auth.getSession();if(session&&session.user?.email===ADMIN_EMAIL){makeInputs();$('adminSaveStatus').textContent='';$('dashboard').showModal();loadVisitCount();return}if(session){await supabase.auth.signOut()}}catch(error){console.error('Session check failed:',error)}$('login').showModal()}
 $('adminBtn').onclick=openAdmin;$('refreshVisits').onclick=loadVisitCount;$('closeLogin').onclick=()=>$('login').close();$('closeDashboard').onclick=()=>$('dashboard').close();
 $('editPhotoFile').onchange=async function(){
  const file=this.files&&this.files[0];if(!file)return;
@@ -108,7 +130,7 @@ $('editPhotoFile').onchange=async function(){
  if(!allowed.includes(file.type)){status.textContent='JPG, PNG, WEBP বা GIF ছবি নির্বাচন করো।';this.value='';return}
  if(file.size>5*1024*1024){status.textContent='ছবির সাইজ 5 MB-এর কম হতে হবে।';this.value='';return}
  const {data:{session}}=await supabase.auth.getSession();
- if(!session){status.textContent='ছবি আপলোড করতে Admin Login প্রয়োজন।';this.value='';return}
+ if(!session||session.user?.email!==ADMIN_EMAIL){status.textContent='অনুমোদিত Admin Login প্রয়োজন।';this.value='';return}
  status.textContent='ছবি আপলোড হচ্ছে...';
  try{
   const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
@@ -121,11 +143,12 @@ $('editPhotoFile').onchange=async function(){
  }catch(error){console.error('Profile image upload failed:',error);status.textContent='ছবি আপলোড হয়নি: '+(error.message||'আবার চেষ্টা করো');}
  this.value='';
 };
-window.adminLogin=async function(e){if(e)e.preventDefault();const btn=$('loginForm').querySelector('button[type="submit"]');const status=$('loginStatus');btn.disabled=true;btn.textContent='অপেক্ষা করো...';status.textContent='লগইন যাচাই হচ্ছে...';try{if(!window.supabase?.createClient)throw new Error('Supabase লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করো।');const {error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;$('loginPassword').value='';status.textContent='';$('login').close();makeInputs();$('dashboard').showModal();loadVisitCount()}catch(error){status.textContent='লগইন হয়নি: '+(error.message||'অজানা সমস্যা');console.error('Admin login error:',error)}finally{btn.disabled=false;btn.textContent='Login'}};
-$('saveBtn').onclick=async()=>{const {data:{session}}=await supabase.auth.getSession();if(!session){alert('আগে Admin Login করো।');$('dashboard').close();return}
+window.adminLogin=async function(e){if(e)e.preventDefault();const btn=$('loginForm').querySelector('button[type="submit"]');const status=$('loginStatus');btn.disabled=true;btn.textContent='অপেক্ষা করো...';status.textContent='লগইন যাচাই হচ্ছে...';try{if(!window.supabase?.createClient)throw new Error('Supabase লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করো।');const {error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;const {data:{session}}=await supabase.auth.getSession();if(session?.user?.email!==ADMIN_EMAIL){await supabase.auth.signOut();throw new Error('এই অ্যাকাউন্টটি Admin হিসেবে অনুমোদিত নয়।')} $('loginPassword').value='';status.textContent='';$('login').close();makeInputs();$('adminSaveStatus').textContent='';$('dashboard').showModal();loadVisitCount()}catch(error){status.textContent='লগইন হয়নি: '+(error.message||'অজানা সমস্যা');console.error('Admin login error:',error)}finally{btn.disabled=false;btn.textContent='Login'}};
+$('saveBtn').onclick=async()=>{const btn=$('saveBtn'),status=$('adminSaveStatus');btn.disabled=true;btn.textContent='Saving...';status.textContent='পরিবর্তন সংরক্ষণ হচ্ছে...';try{if(!(await isAuthorizedAdmin())){await supabase.auth.signOut();$('dashboard').close();$('login').showModal();throw new Error('Admin session পাওয়া যায়নি। আবার Login করো।')}
 const d={name:$('editName').value.trim()||initial.name,bio:$('editBio').value.trim(),photo:$('editPhoto').value.trim(),verified:$('editVerified').value==='yes',links:{}};
 defaults.forEach(s=>{const value=$('url_'+s.key).value.trim();if(value)d.links[s.key]=value});
-const {error}=await supabase.from('site_content').update({content:d,updated_at:new Date().toISOString()}).eq('id','main');if(error){alert('Save হয়নি: '+error.message);return}siteData=d;render();$('dashboard').close();alert('সফল! পরিবর্তন সবার ডিভাইসে আপডেট হবে।')};
+const {error}=await supabase.from('site_content').update({content:d,updated_at:new Date().toISOString()}).eq('id','main');if(error)throw error;siteData=d;render();status.textContent='✓ সফলভাবে সংরক্ষিত! সবার ডিভাইসে আপডেট হয়েছে।';setTimeout(()=>$('dashboard').close(),900);
+}catch(error){status.textContent='সংরক্ষণ হয়নি: '+(error.message||'আবার চেষ্টা করো');console.error('Save failed:',error)}finally{btn.disabled=false;btn.textContent='💾 Save Changes'}};
 $('logoutBtn').onclick=async()=>{await supabase.auth.signOut();$('dashboard').close();alert('Admin logout হয়েছে।')};
 supabase.channel('site-content-live').on('postgres_changes',{event:'UPDATE',schema:'public',table:'site_content',filter:'id=eq.main'},payload=>{siteData={...initial,...payload.new.content,links:payload.new.content?.links||{}};render()}).subscribe();
 loadData();
