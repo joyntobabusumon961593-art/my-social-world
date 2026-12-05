@@ -67,11 +67,33 @@ body.light .social:hover{box-shadow:0 14px 30px #33415520,0 0 0 1px #8b5cf622}
 body.light .admin-section{background:#f8fafc;border-color:#dce4f0}
 body.light .admin-section h3{color:#6842bd}
 
+
+/* Premium profile cover and social account cards */
+.profile{padding:0 0 28px}
+.cover{height:176px;width:100%;position:relative;overflow:hidden;border-radius:22px;margin:0 auto -55px;background:linear-gradient(120deg,#30205e,#164e63 55%,#111827);border:1px solid #ffffff24;box-shadow:0 16px 38px #0004}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#00000008 20%,#080b16aa 100%);pointer-events:none}
+.cover img{width:100%;height:100%;display:block;object-fit:cover}
+.cover-glow{position:absolute;width:190px;height:190px;border-radius:50%;right:12%;top:-110px;background:#a78bfa55;filter:blur(30px)}
+.profile .avatar{z-index:1;position:relative;margin-top:0;border:4px solid #111827}
+.profile h1{margin-top:0}
+.social{min-height:78px;padding:15px 17px;border-radius:19px;background:linear-gradient(115deg,#1d2944dd,#111a2ddd);border:1px solid #ffffff20;box-shadow:inset 0 1px #ffffff0b,0 10px 28px #0002}
+.social:after{content:"";position:absolute;left:0;top:18%;bottom:18%;width:3px;border-radius:0 5px 5px 0;background:linear-gradient(180deg,#a78bfa,#38bdf8);opacity:.8}
+.social .icon{width:49px;height:49px;border-radius:16px}
+.social .info strong{font-size:15px;letter-spacing:.15px}
+.social .info small{font-size:12px}
+.social .arrow{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffffff0b;border:1px solid #ffffff12}
+.social:hover{transform:translateY(-4px);border-color:#a78bfa88;box-shadow:0 16px 34px #0004,0 0 0 1px #8b5cf622}
+body.light .cover{border-color:#dce4f0}
+body.light .profile .avatar{border-color:#fff}
+body.light .social{background:linear-gradient(115deg,#ffffff,#f2f5fc);border-color:#dce4f0;box-shadow:inset 0 1px #fff,0 10px 28px #33415512}
+body.light .social .arrow{background:#eef2ff;border-color:#e0e7ff}
+@media(max-width:480px){.cover{height:145px;border-radius:18px;margin-bottom:-48px}.profile .avatar{width:92px;height:92px}.social{padding:13px 14px;min-height:72px}.social .icon{width:45px;height:45px}}
+
 </style>
 </head>
 <body>
 <main class="container"><div class="top"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">☀️ Light mode</button><button class="admin" id="adminBtn" title="Admin Login" onclick="document.getElementById('login').showModal()">🔒</button></div>
-<header class="profile"><div class="avatar" id="avatar">🌐</div><h1><span id="name">My Social World</span> <span id="verified" class="verified">☑</span></h1><p class="bio" id="bio">Welcome To My Official Social World</p><div class="tag">✦ CONNECT WITH ME ✦</div></header>
+<header class="profile"><div class="cover" id="cover"><div class="cover-glow"></div></div><div class="avatar" id="avatar">🌐</div><h1><span id="name">My Social World</span> <span id="verified" class="verified">☑</span></h1><p class="bio" id="bio">Welcome To My Official Social World</p><div class="tag">✦ CONNECT WITH ME ✦</div></header>
 <h2>✦ My Social Accounts</h2><div class="socials" id="socials">
 <a class="social" href="https://www.facebook.com/profile.php?id=61578435122697" target="_blank" rel="noopener noreferrer"><div class="icon fb">f</div><div class="info"><strong>Facebook</strong><small>Follow me on Facebook</small></div><span class="arrow">↗</span></a>
 <a class="social" href="https://www.instagram.com/joynto__babu__sumon/" target="_blank" rel="noopener noreferrer"><div class="icon ig">◎</div><div class="info"><strong>Instagram</strong><small>Explore my Instagram</small></div><span class="arrow">↗</span></a>
@@ -88,8 +110,10 @@ body.light .admin-section h3{color:#6842bd}
 <section class="admin-section"><h3>👤 PROFILE SETTINGS</h3><p class="hint">নাম, পরিচিতি, ছবি ও Verified Badge পরিবর্তন করো।</p>
 <label>Profile Name</label><input id="editName" placeholder="My Social World">
 <label>Bio</label><input id="editBio" placeholder="Your bio">
-<label>Profile Photo URL</label><input id="editPhoto" placeholder="ছবির URL (ঐচ্ছিক)">
-<label>অথবা মোবাইল থেকে ছবি আপলোাড করো</label><input id="editPhotoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><p id="photoStatus" class="hint">সর্বোচ্চ 5 MB · JPG, PNG, WEBP বা GIF</p>
+<label>Cover Photo URL</label><input id="editCover" placeholder="কভার ছবির URL (ঐচ্ছিক)">
+<label>অথবা মোবাইল থেকে কভার ছবি আপলোড করো</label><input id="editCoverFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><p id="coverStatus" class="hint">কভার ছবি · সর্বোচ্চ 5 MB · JPG, PNG, WEBP বা GIF</p>
+<label>Profile Photo URL</label><input id="editPhoto" placeholder="প্রোফাইল ছবির URL (ঐচ্ছিক)">
+<label>অথবা মোবাইল থেকে প্রোফাইল ছবি আপলোড করো</label><input id="editPhotoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><p id="photoStatus" class="hint">প্রোফাইল ছবি · সর্বোচ্চ 5 MB · JPG, PNG, WEBP বা GIF</p>
 <label>Verified Badge</label><select id="editVerified" style="width:100%;padding:12px;background:#080f1d;color:white;border:1px solid #ffffff25;border-radius:10px"><option value="yes">Show Badge</option><option value="no">Hide Badge</option></select></section>
 <section class="admin-section"><h3>🔗 SOCIAL MEDIA LINKS</h3><p class="hint">যে লিংক ফাঁকা রাখবে, সেই সোশ্যাল বাটনটি ওয়েবসাইটে দেখাবে না।</p><div id="linkInputs"></div></section>
 <div class="actions"><button class="btn secondary" id="closeDashboard">Close</button><button class="btn" id="saveBtn">💾 Save Changes</button></div><p id="adminSaveStatus" role="status" aria-live="polite"></p><div class="actions"><button class="btn secondary" id="logoutBtn">Logout</button></div></dialog>
@@ -109,43 +133,38 @@ const defaults=[
 {key:'whatsapp',name:'WhatsApp',icon:'◉',cls:'wa',desc:'Message me directly',url:'https://wa.me/8801314961593'},
 {key:'telegram',name:'Telegram',icon:'➤',cls:'tg',desc:'Connect on Telegram',url:'https://t.me/Joynto_Babu_Sumon'},
 {key:'youtube',name:'YouTube',icon:'▶',cls:'yt',desc:'Visit my YouTube channel',url:'https://youtube.com/@joynto_babu_sumon'}];
-const initial={name:'My Social World',bio:'Welcome To My Official Social World',photo:'',verified:true,links:{}};
+const initial={name:'My Social World',bio:'Welcome To My Official Social World',photo:'',cover:'',verified:true,links:{}};
 let siteData={...initial,links:{}};
 const $=id=>document.getElementById(id);
 const ADMIN_EMAIL='joyntobabusumon961593@gmail.com';
 async function isAuthorizedAdmin(){const {data:{session}}=await supabase.auth.getSession();return !!(session&&session.user&&session.user.email===ADMIN_EMAIL)}
 function render(d=siteData){
 $('name').textContent=d.name||initial.name;$('footerName').textContent=d.name||initial.name;$('bio').textContent=d.bio||'';$('verified').classList.toggle('hidden',!d.verified);
-const avatar=$('avatar');avatar.innerHTML='';if(d.photo){const img=document.createElement('img');img.src=d.photo;img.alt='Profile';img.onerror=()=>avatar.textContent='🌐';avatar.appendChild(img)}else avatar.textContent='🌐';
+const cover=$('cover');cover.innerHTML='<div class="cover-glow"></div>';if(d.cover){const coverImg=document.createElement('img');coverImg.src=d.cover;coverImg.alt='Profile cover';coverImg.onerror=()=>{cover.innerHTML='<div class="cover-glow"></div>'};cover.appendChild(coverImg)}const avatar=$('avatar');avatar.innerHTML='';if(d.photo){const img=document.createElement('img');img.src=d.photo;img.alt='Profile';img.onerror=()=>avatar.textContent='🌐';avatar.appendChild(img)}else avatar.textContent='🌐';
 const socials=$('socials');socials.innerHTML='';defaults.forEach(s=>{const url=(d.links?.[s.key]||s.url).trim();if(!url)return;const a=document.createElement('a');a.className='social';a.href=url;a.target='_blank';a.rel='noopener noreferrer';const icon=document.createElement('div');icon.className='icon '+s.cls;icon.textContent=s.icon;const info=document.createElement('div');info.className='info';const strong=document.createElement('strong');strong.textContent=s.name;const small=document.createElement('small');small.textContent=s.desc;info.append(strong,small);const arrow=document.createElement('span');arrow.className='arrow';arrow.textContent='↗';a.append(icon,info,arrow);socials.appendChild(a)})}
 async function loadVisitCount(){const countEl=$("visitCount"),statusEl=$("visitStatus");if(!countEl)return;countEl.textContent="লোড হচ্ছে...";try{const {count,error}=await supabase.from("site_visits").select("id",{count:"exact",head:true});if(error)throw error;countEl.textContent=(count??0).toLocaleString("en-US");statusEl.textContent="মোট ভিজিট সেশন · শুধু অ্যাডমিন দেখতে পারে।"}catch(error){countEl.textContent="দেখানো যাচ্ছে না";statusEl.textContent="ভিজিট সংখ্যা লোড হয়নি: "+(error.message||"আবার চেষ্টা করো");console.error("Visit count error:",error)}}
 async function trackVisit(){try{if(sessionStorage.getItem("msw_visit_recorded"))return;const {data:{session}}=await supabase.auth.getSession();if(session?.user?.email==="joyntobabusumon961593@gmail.com")return;const {error}=await supabase.from("site_visits").insert({});if(error)throw error;sessionStorage.setItem("msw_visit_recorded","1")}catch(error){console.warn("Visit tracking unavailable:",error)}}
 async function loadData(){render();trackVisit();try{const {data,error}=await supabase.from('site_content').select('content').eq('id','main').single();if(error){console.error('Supabase load error:',error);return}siteData={...initial,...data.content,links:data.content?.links||{}};render()}catch(error){console.error('Could not load Supabase data:',error)}}
-function makeInputs(){const d=siteData;$('editName').value=d.name||'';$('editBio').value=d.bio||'';$('editPhoto').value=d.photo||'';$('editVerified').value=d.verified?'yes':'no';const holder=$('linkInputs');holder.innerHTML='';defaults.forEach(s=>{const label=document.createElement('label');label.textContent=s.name+' URL';const input=document.createElement('input');input.type='url';input.id='url_'+s.key;input.placeholder=s.url;input.value=d.links?.[s.key]||'';holder.append(label,input)})}
+function makeInputs(){const d=siteData;$('editName').value=d.name||'';$('editBio').value=d.bio||'';$('editPhoto').value=d.photo||'';$('editCover').value=d.cover||'';$('editVerified').value=d.verified?'yes':'no';const holder=$('linkInputs');holder.innerHTML='';defaults.forEach(s=>{const label=document.createElement('label');label.textContent=s.name+' URL';const input=document.createElement('input');input.type='url';input.id='url_'+s.key;input.placeholder=s.url;input.value=d.links?.[s.key]||'';holder.append(label,input)})}
 async function openAdmin(){try{const {data:{session}}=await supabase.auth.getSession();if(session&&session.user?.email===ADMIN_EMAIL){makeInputs();$('adminSaveStatus').textContent='';$('dashboard').showModal();loadVisitCount();return}if(session){await supabase.auth.signOut()}}catch(error){console.error('Session check failed:',error)}$('login').showModal()}
 $('adminBtn').onclick=openAdmin;$('refreshVisits').onclick=loadVisitCount;$('closeLogin').onclick=()=>$('login').close();$('closeDashboard').onclick=()=>$('dashboard').close();
-$('editPhotoFile').onchange=async function(){
- const file=this.files&&this.files[0];if(!file)return;
- const status=$('photoStatus');const allowed=['image/jpeg','image/png','image/webp','image/gif'];
- if(!allowed.includes(file.type)){status.textContent='JPG, PNG, WEBP বা GIF ছবি নির্বাচন করো।';this.value='';return}
- if(file.size>5*1024*1024){status.textContent='ছবির সাইজ 5 MB-এর কম হতে হবে।';this.value='';return}
+async function uploadAdminImage(file,urlInput,statusId,kind){
+ const status=$(statusId);const allowed=['image/jpeg','image/png','image/webp','image/gif'];
+ if(!allowed.includes(file.type)){status.textContent='JPG, PNG, WEBP বা GIF ছবি নির্বাচন করো।';return}
+ if(file.size>5*1024*1024){status.textContent='ছবির সাইজ 5 MB-এর কম হতে হবে।';return}
  const {data:{session}}=await supabase.auth.getSession();
- if(!session||session.user?.email!==ADMIN_EMAIL){status.textContent='অনুমোদিত Admin Login প্রয়োজন।';this.value='';return}
+ if(!session||session.user?.email!==ADMIN_EMAIL){status.textContent='অনুমোদিত Admin Login প্রয়োজন।';return}
  status.textContent='ছবি আপলোড হচ্ছে...';
- try{
-  const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
-  const path='admin/profile-'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
-  const {error:uploadError}=await supabase.storage.from('profile-images').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
-  if(uploadError)throw uploadError;
-  const {data:urlData}=supabase.storage.from('profile-images').getPublicUrl(path);
-  $('editPhoto').value=urlData.publicUrl;
-  status.textContent='ছবি আপলোড হয়েছে। এখন Save Changes চাপো।';
- }catch(error){console.error('Profile image upload failed:',error);status.textContent='ছবি আপলোড হয়নি: '+(error.message||'আবার চেষ্টা করো');}
- this.value='';
-};
+ try{const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';const path='admin/'+kind+'-'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+ const {error}=await supabase.storage.from('profile-images').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(error)throw error;
+ const {data}=supabase.storage.from('profile-images').getPublicUrl(path);$(urlInput).value=data.publicUrl;status.textContent='ছবি আপলোড হয়েছে। এখন Save Changes চাপো。';
+ }catch(error){console.error(kind+' image upload failed:',error);status.textContent='ছবি আপলোড হয়নি: '+(error.message||'আবার চেষ্টা করো');}
+}
+$('editPhotoFile').onchange=function(){const file=this.files&&this.files[0];if(file)uploadAdminImage(file,'editPhoto','photoStatus','profile');this.value=''};
+$('editCoverFile').onchange=function(){const file=this.files&&this.files[0];if(file)uploadAdminImage(file,'editCover','coverStatus','cover');this.value=''};
 window.adminLogin=async function(e){if(e)e.preventDefault();const btn=$('loginForm').querySelector('button[type="submit"]');const status=$('loginStatus');btn.disabled=true;btn.textContent='অপেক্ষা করো...';status.textContent='লগইন যাচাই হচ্ছে...';try{if(!window.supabase?.createClient)throw new Error('Supabase লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করো।');const {error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;const {data:{session}}=await supabase.auth.getSession();if(session?.user?.email!==ADMIN_EMAIL){await supabase.auth.signOut();throw new Error('এই অ্যাকাউন্টটি Admin হিসেবে অনুমোদিত নয়।')} $('loginPassword').value='';status.textContent='';$('login').close();makeInputs();$('adminSaveStatus').textContent='';$('dashboard').showModal();loadVisitCount()}catch(error){status.textContent='লগইন হয়নি: '+(error.message||'অজানা সমস্যা');console.error('Admin login error:',error)}finally{btn.disabled=false;btn.textContent='Login'}};
 $('saveBtn').onclick=async()=>{const btn=$('saveBtn'),status=$('adminSaveStatus');btn.disabled=true;btn.textContent='Saving...';status.textContent='পরিবর্তন সংরক্ষণ হচ্ছে...';try{if(!(await isAuthorizedAdmin())){await supabase.auth.signOut();$('dashboard').close();$('login').showModal();throw new Error('Admin session পাওয়া যায়নি। আবার Login করো।')}
-const d={name:$('editName').value.trim()||initial.name,bio:$('editBio').value.trim(),photo:$('editPhoto').value.trim(),verified:$('editVerified').value==='yes',links:{}};
+const d={name:$('editName').value.trim()||initial.name,bio:$('editBio').value.trim(),photo:$('editPhoto').value.trim(),cover:$('editCover').value.trim(),verified:$('editVerified').value==='yes',links:{}};
 defaults.forEach(s=>{const value=$('url_'+s.key).value.trim();if(value)d.links[s.key]=value});
 const {error}=await supabase.from('site_content').update({content:d,updated_at:new Date().toISOString()}).eq('id','main');if(error)throw error;siteData=d;render();status.textContent='✓ সফলভাবে সংরক্ষিত! সবার ডিভাইসে আপডেট হয়েছে।';setTimeout(()=>$('dashboard').close(),900);
 }catch(error){status.textContent='সংরক্ষণ হয়নি: '+(error.message||'আবার চেষ্টা করো');console.error('Save failed:',error)}finally{btn.disabled=false;btn.textContent='💾 Save Changes'}};
