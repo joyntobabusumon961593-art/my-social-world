@@ -25,7 +25,7 @@
 <dialog id="dashboard"><h2>⚙️ Admin Dashboard</h2><p class="hint">এখানে পরিবর্তন করলে সবার ডিভাইসে আপডেট হবে।</p>
 <label>Profile Name</label><input id="editName" placeholder="My Social World">
 <label>Bio</label><input id="editBio" placeholder="Your bio">
-<label>Profile Image URL</label><input id="editPhoto" placeholder="https://example.com/photo.jpg">
+<label>Profile Photo</label><input id="editPhoto" placeholder="ছবির URL (ঐচ্ছিক)"><label>অথবা মোবাইল থেকে ছবি আপলোড করো</label><input id="editPhotoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><p id="photoStatus" class="hint">সর্বোচ্চ 5 MB · JPG, PNG, WEBP বা GIF</p>
 <label>Verified Badge</label><select id="editVerified" style="width:100%;padding:12px;background:#080f1d;color:white;border:1px solid #ffffff25;border-radius:10px"><option value="yes">Show Badge</option><option value="no">Hide Badge</option></select>
 <h2 style="margin-top:24px">Social Media Links</h2><div id="linkInputs"></div>
 <div class="actions"><button class="btn secondary" id="closeDashboard">Close</button><button class="btn" id="saveBtn">Save Changes</button></div><div class="actions"><button class="btn secondary" id="logoutBtn">Logout</button></div></dialog>
@@ -54,6 +54,25 @@ async function loadData(){render();try{const {data,error}=await supabase.from('s
 function makeInputs(){const d=siteData;$('editName').value=d.name||'';$('editBio').value=d.bio||'';$('editPhoto').value=d.photo||'';$('editVerified').value=d.verified?'yes':'no';const holder=$('linkInputs');holder.innerHTML='';defaults.forEach(s=>{const label=document.createElement('label');label.textContent=s.name+' URL';const input=document.createElement('input');input.type='url';input.id='url_'+s.key;input.placeholder=s.url;input.value=d.links?.[s.key]||'';holder.append(label,input)})}
 async function openAdmin(){try{const {data:{session}}=await supabase.auth.getSession();if(session){makeInputs();$('dashboard').showModal();return}}catch(error){console.error('Session check failed:',error)}$('login').showModal()}
 $('adminBtn').onclick=openAdmin;$('closeLogin').onclick=()=>$('login').close();$('closeDashboard').onclick=()=>$('dashboard').close();
+$('editPhotoFile').onchange=async function(){
+ const file=this.files&&this.files[0];if(!file)return;
+ const status=$('photoStatus');const allowed=['image/jpeg','image/png','image/webp','image/gif'];
+ if(!allowed.includes(file.type)){status.textContent='JPG, PNG, WEBP বা GIF ছবি নির্বাচন করো।';this.value='';return}
+ if(file.size>5*1024*1024){status.textContent='ছবির সাইজ 5 MB-এর কম হতে হবে।';this.value='';return}
+ const {data:{session}}=await supabase.auth.getSession();
+ if(!session){status.textContent='ছবি আপলোড করতে Admin Login প্রয়োজন।';this.value='';return}
+ status.textContent='ছবি আপলোড হচ্ছে...';
+ try{
+  const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+  const path='admin/profile-'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+  const {error:uploadError}=await supabase.storage.from('profile-images').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+  if(uploadError)throw uploadError;
+  const {data:urlData}=supabase.storage.from('profile-images').getPublicUrl(path);
+  $('editPhoto').value=urlData.publicUrl;
+  status.textContent='ছবি আপলোড হয়েছে। এখন Save Changes চাপো।';
+ }catch(error){console.error('Profile image upload failed:',error);status.textContent='ছবি আপলোড হয়নি: '+(error.message||'আবার চেষ্টা করো');}
+ this.value='';
+};
 window.adminLogin=async function(e){if(e)e.preventDefault();const btn=$('loginForm').querySelector('button[type="submit"]');const status=$('loginStatus');btn.disabled=true;btn.textContent='অপেক্ষা করো...';status.textContent='লগইন যাচাই হচ্ছে...';try{if(!window.supabase?.createClient)throw new Error('Supabase লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করো।');const {error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;$('loginPassword').value='';status.textContent='';$('login').close();makeInputs();$('dashboard').showModal()}catch(error){status.textContent='লগইন হয়নি: '+(error.message||'অজানা সমস্যা');console.error('Admin login error:',error)}finally{btn.disabled=false;btn.textContent='Login'}};
 $('saveBtn').onclick=async()=>{const {data:{session}}=await supabase.auth.getSession();if(!session){alert('আগে Admin Login করো।');$('dashboard').close();return}
 const d={name:$('editName').value.trim()||initial.name,bio:$('editBio').value.trim(),photo:$('editPhoto').value.trim(),verified:$('editVerified').value==='yes',links:{}};
