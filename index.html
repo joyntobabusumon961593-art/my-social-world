@@ -92,15 +92,19 @@ body.light .social .arrow{background:#eef2ff;border-color:#e0e7ff}
 @media(max-width:480px){.cover{height:145px;border-radius:18px;margin-bottom:-48px}.profile .avatar{width:92px;height:92px}.social{padding:13px 14px;min-height:72px}.social .icon{width:45px;height:45px}}
 
 
-/* Cute glossy kitten orbiting around the avatar, beside the profile photo */
+/* Walking kitten path around the profile avatar */
 .profile{perspective:1100px}
-.cat-orbit{position:absolute;z-index:5;top:171px;left:50%;width:260px;height:260px;pointer-events:none;transform-style:preserve-3d;animation:catOrbit 9s linear infinite}
-.cat-3d{position:absolute;top:-40px;left:50%;width:88px;height:88px;transform:translateX(-50%);filter:drop-shadow(0 12px 9px #0007);animation:catBob 1.8s ease-in-out infinite}
+.cat-orbit{position:absolute;z-index:5;top:171px;left:50%;width:260px;height:260px;pointer-events:none;transform:translate(-50%,-50%);transform-style:preserve-3d}
+.cat-3d{position:absolute;top:-40px;left:50%;width:88px;height:88px;transform:translateX(-50%);transform-origin:50% 190px;filter:drop-shadow(0 12px 9px #0007);animation:catWalkAround 12s linear infinite}
 .cat-3d svg{width:100%;height:100%;overflow:visible}
-@keyframes catOrbit{from{transform:translate(-50%,-50%) rotateZ(0deg)}to{transform:translate(-50%,-50%) rotateZ(360deg)}}
-@keyframes catBob{0%,100%{margin-top:0;transform:translateX(-50%) rotate(-4deg) scale(1)}50%{margin-top:-9px;transform:translateX(-50%) rotate(4deg) scale(1.08)}}
-@media(max-width:480px){.cat-orbit{top:143px;width:226px;height:226px}.cat-3d{top:-34px;width:78px;height:78px}}
-@media(prefers-reduced-motion:reduce){.cat-orbit,.cat-3d{animation:none}}
+.cat-3d .walk-leg{transform-box:fill-box;transform-origin:50% 0;animation:legStep .42s ease-in-out infinite alternate}
+.cat-3d .leg-a{animation-delay:0s}.cat-3d .leg-b{animation-delay:.21s}.cat-3d .leg-c{animation-delay:.21s}.cat-3d .leg-d{animation-delay:0s}
+.cat-3d .tail-walk{transform-box:fill-box;transform-origin:10% 85%;animation:tailSway 1.1s ease-in-out infinite alternate}
+@keyframes catWalkAround{from{transform:translateX(-50%) rotate(0deg)}to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes legStep{from{transform:rotate(-23deg) translateY(0)}to{transform:rotate(23deg) translateY(2px)}}
+@keyframes tailSway{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+@media(max-width:480px){.cat-orbit{top:143px;width:226px;height:226px}.cat-3d{top:-34px;width:78px;height:78px;transform-origin:50% 175px}}
+@media(prefers-reduced-motion:reduce){.cat-orbit,.cat-3d,.cat-3d .walk-leg,.cat-3d .tail-walk{animation:none}}
 </style>
 </head>
 <body>
@@ -113,8 +117,8 @@ body.light .social .arrow{background:#eef2ff;border-color:#e0e7ff}
 <radialGradient id="kittyBody"><stop stop-color="#fffaf1"/><stop offset=".68" stop-color="#d9cbbd"/><stop offset="1" stop-color="#988578"/></radialGradient>
 <filter id="kittyDrop" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>
 <ellipse cx="81" cy="148" rx="39" ry="7" fill="#050816" opacity=".32" filter="url(#kittyDrop)"/>
-<path d="M103 111 C132 121 141 104 130 91 C123 83 113 91 121 98" fill="none" stroke="#a99a8e" stroke-width="13" stroke-linecap="round"/><path d="M103 110 C128 118 137 104 128 94" fill="none" stroke="#eee4d8" stroke-width="5" stroke-linecap="round"/>
-<ellipse cx="82" cy="116" rx="34" ry="30" fill="url(#kittyBody)"/><ellipse cx="82" cy="126" rx="20" ry="17" fill="#fff7eb" opacity=".85"/>
+<g class="tail-walk"><path d="M103 111 C132 121 141 104 130 91 C123 83 113 91 121 98" fill="none" stroke="#a99a8e" stroke-width="13" stroke-linecap="round"/><path d="M103 110 C128 118 137 104 128 94" fill="none" stroke="#eee4d8" stroke-width="5" stroke-linecap="round"/></g>
+<g fill="none" stroke="#b9a99c" stroke-width="9" stroke-linecap="round"><path class="walk-leg leg-a" d="M62 119 Q55 132 59 143"/><path class="walk-leg leg-b" d="M99 119 Q108 132 104 143"/></g><g fill="none" stroke="#eee2d5" stroke-width="7" stroke-linecap="round"><path class="walk-leg leg-c" d="M72 126 Q66 137 69 146"/><path class="walk-leg leg-d" d="M91 126 Q97 137 94 146"/></g><ellipse cx="82" cy="116" rx="34" ry="30" fill="url(#kittyBody)"/><ellipse cx="82" cy="126" rx="20" ry="17" fill="#fff7eb" opacity=".85"/>
 <path d="M54 52 Q39 11 31 20 Q23 31 43 68 Q52 76 62 68 M99 66 Q123 23 132 29 Q141 39 113 76" fill="url(#kittyFur)" stroke="#8d7d70" stroke-width="2"/>
 <path d="M43 48 Q38 30 35 31 Q34 40 48 61 M108 61 Q128 38 129 39 Q126 54 112 67" fill="url(#kittyEar)"/>
 <ellipse cx="81" cy="78" rx="43" ry="39" fill="url(#kittyFur)" stroke="#a99a8d" stroke-width="1.5"/>
