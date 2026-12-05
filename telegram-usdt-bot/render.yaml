@@ -2,7 +2,7 @@ services:
   - type: worker
     name: usdt-earning-telegram-bot
     runtime: python
-    plan: free
+    plan: starter
     buildCommand: pip install -r requirements.txt
     startCommand: python bot.py
     disk:
