@@ -5,6 +5,50 @@
 <title>My Social World</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:radial-gradient(circle at top,#202b52,#080b16 65%);color:white;min-height:100vh;padding:22px 15px}.container{max-width:650px;margin:auto}.top{display:flex;justify-content:flex-end;gap:9px}.theme-toggle{background:#172238;border:1px solid #ffffff25;color:white;border-radius:22px;padding:8px 13px;font-size:13px;cursor:pointer}.admin{background:#172238;border:1px solid #ffffff25;color:white;border-radius:50%;width:39px;height:39px;font-size:17px;cursor:pointer}.profile{text-align:center;padding:20px 5px 28px}.avatar{width:100px;height:100px;border-radius:50%;margin:0 auto 17px;background:linear-gradient(135deg,#8b5cf6,#06b6d4);display:grid;place-items:center;font-size:38px;border:4px solid #ffffff25;box-shadow:0 0 35px #8b5cf688;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}h1{font-size:29px}.verified{color:#36a9ff}.bio{color:#aab5ce;margin-top:10px;font-size:14px}.tag{display:inline-block;margin-top:15px;padding:8px 17px;border:1px solid #ffffff25;border-radius:30px;color:#c4b5fd;font-size:12px}h2{font-size:17px;margin:12px 0 15px}.socials{display:grid;gap:13px}.social{display:flex;align-items:center;gap:14px;text-decoration:none;color:white;padding:15px;border-radius:17px;background:linear-gradient(120deg,#1a2540,#101728);border:1px solid #ffffff15;transition:.2s}.social:active{transform:scale(.98)}.icon{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;font-size:23px;font-weight:bold;color:white;flex-shrink:0}.fb{background:#1877f2}.ig{background:linear-gradient(45deg,#feda75,#d62976,#962fbf)}.tt{background:#222}.wa{background:#20bf70}.tg{background:#229ed9}.yt{background:#ed1c24}.info{flex:1}.info strong{font-size:16px}.info small{display:block;color:#9eabc4;margin-top:5px}.arrow{font-size:21px;color:#9caac4}footer{text-align:center;margin-top:32px;color:#7886a0;font-size:12px}footer span{color:#a78bfa}dialog{width:94%;max-width:480px;max-height:90vh;overflow:auto;background:#111a2b;color:white;border:1px solid #ffffff25;border-radius:20px;padding:20px}dialog::backdrop{background:#000b}dialog h2{margin:0 0 15px}label{display:block;color:#bdc8dc;font-size:13px;margin:13px 0 6px}input{width:100%;padding:12px;border-radius:10px;background:#080f1d;border:1px solid #ffffff25;color:white;outline:none}input:focus{border-color:#8b5cf6}.btn{padding:12px;border-radius:10px;border:0;background:linear-gradient(100deg,#7c3aed,#2563eb);color:white;font-weight:bold;cursor:pointer}.secondary{background:#27334a}.actions{display:flex;gap:9px;margin-top:18px}.actions button{flex:1}.hidden{display:none!important}.hint{color:#9eabc4;font-size:12px;line-height:1.5;margin-top:8px}body.light{background:linear-gradient(145deg,#eef3ff,#f8faff 60%,#e7edf8);color:#172033}body.light .admin,body.light .theme-toggle{background:#fff;color:#26334b;border-color:#d5ddec}body.light .bio,body.light .info small,body.light footer,body.light .hint{color:#64748b}body.light .tag{color:#6842bd;border-color:#d9d0f4}body.light .social{background:linear-gradient(120deg,#fff,#f1f5fb);color:#172033;border-color:#dce4f0;box-shadow:0 5px 18px #1e293b0b}body.light .arrow{color:#64748b}body.light dialog{background:#fff;color:#172033;border-color:#dce4f0}body.light label{color:#475569}body.light input,body.light select{background:#f8fafc!important;color:#172033!important;border-color:#d5ddec!important}body.light .secondary{background:#e2e8f0;color:#26334b}body.light .avatar{border-color:#dce4f0}
+
+/* Fresh motion + visual polish */
+body{position:relative;isolation:isolate;overflow-x:hidden;background-size:180% 180%;animation:bgDrift 18s ease-in-out infinite}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.34}
+body:before{width:260px;height:260px;top:12%;left:-130px;background:radial-gradient(circle,#7c3aed 0%,transparent 70%);animation:orbFloat 13s ease-in-out infinite}
+body:after{width:320px;height:320px;right:-170px;bottom:8%;background:radial-gradient(circle,#06b6d4 0%,transparent 70%);animation:orbFloat 16s ease-in-out infinite reverse}
+.container{position:relative;animation:pageEnter .85s cubic-bezier(.2,.75,.25,1) both}
+.top{animation:fadeDown .7s ease both}
+.theme-toggle,.admin,.btn{transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.theme-toggle:hover,.admin:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0003;filter:brightness(1.1)}
+.profile{position:relative;padding-top:30px}
+.avatar{position:relative;animation:avatarEnter .9s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 0 7px #8b5cf622,0 0 38px #8b5cf688;transition:transform .35s ease,box-shadow .35s ease}
+.avatar:after{content:"";position:absolute;inset:-8px;border:1px solid #a78bfa88;border-radius:50%;animation:ringPulse 3s ease-out infinite;pointer-events:none}
+.avatar:hover{transform:translateY(-4px) rotate(3deg);box-shadow:0 0 0 10px #8b5cf622,0 0 48px #8b5cf6aa}
+.profile h1{animation:fadeUp .8s .15s both}
+.bio{animation:fadeUp .8s .25s both}
+.tag{position:relative;overflow:hidden;animation:fadeUp .8s .35s both;box-shadow:0 4px 22px #8b5cf622}
+.tag:after{content:"";position:absolute;top:-60%;left:-70%;width:45%;height:220%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:rotate(25deg);animation:shine 5s ease-in-out infinite}
+h2{letter-spacing:.2px}
+.socials{perspective:900px}
+.social{position:relative;overflow:hidden;backdrop-filter:blur(12px);box-shadow:0 8px 24px #00000012;animation:cardEnter .65s cubic-bezier(.2,.75,.25,1) both;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.social:nth-child(1){animation-delay:.08s}.social:nth-child(2){animation-delay:.16s}.social:nth-child(3){animation-delay:.24s}.social:nth-child(4){animation-delay:.32s}.social:nth-child(5){animation-delay:.40s}.social:nth-child(6){animation-delay:.48s}
+.social:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,#ffffff0d 48%,transparent 70%);transform:translateX(-110%);transition:transform .65s ease;pointer-events:none}
+.social:hover{transform:translateY(-5px) scale(1.012);border-color:#a78bfa77;box-shadow:0 14px 32px #0003,0 0 0 1px #8b5cf622}
+.social:hover:before{transform:translateX(110%)}
+.icon{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-radius .3s ease;box-shadow:0 5px 14px #0002}
+.social:hover .icon{transform:rotate(-7deg) scale(1.09);border-radius:17px}
+.arrow{transition:transform .25s ease,color .25s ease}
+.social:hover .arrow{transform:translate(3px,-3px);color:#a78bfa}
+footer{animation:fadeUp .8s .55s both}
+body.light:before,body.light:after{opacity:.2}
+body.light .social{box-shadow:0 8px 24px #33415510}
+body.light .social:hover{box-shadow:0 14px 30px #33415520,0 0 0 1px #8b5cf622}
+@keyframes bgDrift{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
+@keyframes orbFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(35px,-28px,0) scale(1.12)}}
+@keyframes pageEnter{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes avatarEnter{from{opacity:0;transform:scale(.72) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes ringPulse{0%{transform:scale(.96);opacity:.8}80%,100%{transform:scale(1.22);opacity:0}}
+@keyframes shine{0%,65%{left:-70%}100%{left:140%}}
+@keyframes cardEnter{from{opacity:0;transform:translateY(22px) rotateX(5deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+@media(hover:none){.social:hover{transform:none}.social:hover .icon{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
