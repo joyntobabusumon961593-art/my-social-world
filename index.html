@@ -30,8 +30,9 @@
 <h2 style="margin-top:24px">Social Media Links</h2><div id="linkInputs"></div>
 <div class="actions"><button class="btn secondary" id="closeDashboard">Close</button><button class="btn" id="saveBtn">Save Changes</button></div><div class="actions"><button class="btn secondary" id="logoutBtn">Logout</button></div></dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script>if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"><\\/script>')}</script>
+<script>
+function initApp(){
+if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"><\\/script>')}</script>
 <script>
 const SUPABASE_URL='https://sfklspsoosnvunqkkian.supabase.co';
 const SUPABASE_KEY='sb_publishable_UqE1nEG5F4wWxq9Sm6LzwA_xyjuHHgd';
@@ -62,5 +63,26 @@ const {error}=await supabase.from('site_content').update({content:d,updated_at:n
 $('logoutBtn').onclick=async()=>{await supabase.auth.signOut();$('dashboard').close();alert('Admin logout হয়েছে।')};
 supabase.channel('site-content-live').on('postgres_changes',{event:'UPDATE',schema:'public',table:'site_content',filter:'id=eq.main'},payload=>{siteData={...initial,...payload.new.content,links:payload.new.content?.links||{}};render()}).subscribe();
 loadData();
+
+}
+(function loadSupabase(){
+ const sources=[
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+  'https://unpkg.com/@supabase/supabase-js@2'
+ ];
+ function trySource(index){
+  if(index>=sources.length){
+   const status=document.getElementById('loginStatus');
+   if(status) status.textContent='Supabase লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ বা ব্রাউজারের Content blocker পরীক্ষা করে আবার চেষ্টা করো।';
+   return;
+  }
+  const script=document.createElement('script');
+  script.src=sources[index];
+  script.onload=()=>{if(window.supabase&&typeof window.supabase.createClient==='function'){try{initApp()}catch(error){console.error('Website startup error:',error);const status=document.getElementById('loginStatus');if(status)status.textContent='ওয়েবসাইট চালু করতে সমস্যা হয়েছে: '+error.message}}else{script.remove();trySource(index+1)}};
+  script.onerror=()=>{script.remove();trySource(index+1)};
+  document.head.appendChild(script);
+ }
+ trySource(0);
+})();
 </script>
 </body></html>
