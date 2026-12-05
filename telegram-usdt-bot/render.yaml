@@ -1,0 +1,26 @@
+services:
+  - type: worker
+    name: usdt-earning-telegram-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    disk:
+      name: bot-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: DAILY_BONUS_USDT
+        value: "0.01"
+      - key: REFERRAL_BONUS_USDT
+        value: "0.05"
+      - key: MIN_WITHDRAW_USDT
+        value: "1.00"
+      - key: USDT_NETWORK
+        value: TRC20
+      - key: DB_PATH
+        value: /opt/render/project/src/data/bot.db
