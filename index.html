@@ -30,7 +30,8 @@
 <h2 style="margin-top:24px">Social Media Links</h2><div id="linkInputs"></div>
 <div class="actions"><button class="btn secondary" id="closeDashboard">Close</button><button class="btn" id="saveBtn">Save Changes</button></div><div class="actions"><button class="btn secondary" id="logoutBtn">Logout</button></div></dialog>
 
-<script src="https://unpkg.com/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"><\\/script>')}</script>
 <script>
 const SUPABASE_URL='https://sfklspsoosnvunqkkian.supabase.co';
 const SUPABASE_KEY='sb_publishable_UqE1nEG5F4wWxq9Sm6LzwA_xyjuHHgd';
