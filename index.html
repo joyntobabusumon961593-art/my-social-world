@@ -8,9 +8,16 @@
 </style>
 </head>
 <body>
-<main class="container"><div class="top"><button class="admin" id="adminBtn" title="Admin Login">🔒</button></div>
+<main class="container"><div class="top"><button class="admin" id="adminBtn" title="Admin Login" onclick="document.getElementById('login').showModal()">🔒</button></div>
 <header class="profile"><div class="avatar" id="avatar">🌐</div><h1><span id="name">My Social World</span> <span id="verified" class="verified">☑</span></h1><p class="bio" id="bio">Welcome To My Official Social World</p><div class="tag">✦ CONNECT WITH ME ✦</div></header>
-<h2>✦ My Social Accounts</h2><div class="socials" id="socials"></div>
+<h2>✦ My Social Accounts</h2><div class="socials" id="socials">
+<a class="social" href="https://www.facebook.com/profile.php?id=61578435122697" target="_blank" rel="noopener noreferrer"><div class="icon fb">f</div><div class="info"><strong>Facebook</strong><small>Follow me on Facebook</small></div><span class="arrow">↗</span></a>
+<a class="social" href="https://www.instagram.com/joynto__babu__sumon/" target="_blank" rel="noopener noreferrer"><div class="icon ig">◎</div><div class="info"><strong>Instagram</strong><small>Explore my Instagram</small></div><span class="arrow">↗</span></a>
+<a class="social" href="https://www.tiktok.com/@joynto_babu_sumon" target="_blank" rel="noopener noreferrer"><div class="icon tt">♪</div><div class="info"><strong>TikTok</strong><small>Watch my TikTok videos</small></div><span class="arrow">↗</span></a>
+<a class="social" href="https://wa.me/8801314961593" target="_blank" rel="noopener noreferrer"><div class="icon wa">◉</div><div class="info"><strong>WhatsApp</strong><small>Message me directly</small></div><span class="arrow">↗</span></a>
+<a class="social" href="https://t.me/Joynto_Babu_Sumon" target="_blank" rel="noopener noreferrer"><div class="icon tg">➤</div><div class="info"><strong>Telegram</strong><small>Connect on Telegram</small></div><span class="arrow">↗</span></a>
+<a class="social" href="https://youtube.com/@joynto_babu_sumon" target="_blank" rel="noopener noreferrer"><div class="icon yt">▶</div><div class="info"><strong>YouTube</strong><small>Visit my YouTube channel</small></div><span class="arrow">↗</span></a>
+</div>
 <footer><p>© 2026 <span id="footerName">My Social World</span></p><p style="margin-top:8px">Designed With ❤️</p></footer></main>
 
 <dialog id="login"><h2>🔐 Admin Login</h2><form id="loginForm"><label>Admin Gmail</label><input id="loginEmail" type="email" autocomplete="username" value="joyntobabusumon961593@gmail.com" required><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><p class="hint">শুধু অনুমোদিত অ্যাডমিন লগইন করতে পারবে। পাসওয়ার্ড কাউকে দেবে না।</p><div class="actions"><button type="button" class="btn secondary" id="closeLogin">Close</button><button class="btn" type="submit">Login</button></div></form></dialog>
@@ -23,7 +30,7 @@
 <h2 style="margin-top:24px">Social Media Links</h2><div id="linkInputs"></div>
 <div class="actions"><button class="btn secondary" id="closeDashboard">Close</button><button class="btn" id="saveBtn">Save Changes</button></div><div class="actions"><button class="btn secondary" id="logoutBtn">Logout</button></div></dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
 <script>
 const SUPABASE_URL='https://sfklspsoosnvunqkkian.supabase.co';
 const SUPABASE_KEY='sb_publishable_UqE1nEG5F4wWxq9Sm6LzwA_xyjuHHgd';
