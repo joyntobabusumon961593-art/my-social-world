@@ -106,6 +106,40 @@ body.light .social .arrow{background:#eef2ff;border-color:#e0e7ff}
 @media(max-width:480px){.cover{height:145px;border-radius:18px;margin-bottom:-48px}.profile .avatar{width:92px;height:92px}.social{padding:13px 14px;min-height:72px}.social .icon{width:45px;height:45px}}
 
 
+
+/* Performance-first smooth mode: reduce paint, blur and continuous layout work */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background-size:cover!important;animation:none!important;overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+body:before,body:after{filter:blur(30px);mix-blend-mode:normal;will-change:transform;animation-duration:34s!important}
+.container{animation:none!important}
+.top,.profile h1,.bio,.tag,footer{animation:none!important}
+.avatar{animation:none!important;box-shadow:0 0 0 6px #8b5cf622,0 0 24px #8b5cf655;transition:transform .2s ease}
+.avatar:after{animation:none!important;opacity:.35;transform:scale(1.08)}
+.tag:after{animation:none!important;display:none}
+.socials{perspective:none}
+.social{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 5px 16px #00000016;animation:none!important;transition:transform .18s ease,border-color .18s ease}
+.social:before{display:none!important}
+.social .icon{box-shadow:none;transition:transform .18s ease}
+.social .arrow{transition:transform .18s ease}
+.cover{box-shadow:0 8px 22px #0003}
+.cover-glow{filter:blur(18px)}
+.theme-toggle,.admin,.btn{transition:transform .18s ease,filter .18s ease}
+@media(hover:hover) and (pointer:fine){
+ .social:hover{transform:translateY(-2px);box-shadow:0 9px 22px #0002}
+ .social:hover .icon{transform:scale(1.04)}
+ .avatar:hover{transform:translateY(-2px)}
+}
+@media(max-width:768px){
+ body:before,body:after{filter:blur(22px);opacity:.24;animation-duration:42s!important}
+ .social{box-shadow:0 3px 12px #00000012}
+ .cover{box-shadow:0 5px 16px #0002}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ body:before,body:after{animation:none!important}
+ .social,.avatar,.theme-toggle,.admin,.btn{transition:none!important}
+}
+
 </style>
 </head>
 <body>
